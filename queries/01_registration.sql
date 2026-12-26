@@ -29,3 +29,9 @@ SELECT email, COUNT(*)
 FROM oc_customer
 GROUP BY email
 HAVING COUNT(*) > 1;
+
+-- TC-REG-04: Verify that no customer is saved when a required field is empty
+-- '' checks the empty email case. Expected: 0 rows
+SELECT email
+FROM oc_customer
+WHERE email IN ('nofirst@example.com', 'nolast@example.com', '', 'nopassword@example.com');

@@ -45,15 +45,17 @@ Feature: Customer registration
       | TEST1@EXAMPLE.COM | same email in uppercase |
 
   @TC-REG-04 @negative
-  Scenario Outline: Reject registration when a required name is missing
-    When I try to register with email "<email>" and an empty "<field>"
+  Scenario Outline: Reject registration when a required field is empty
+    When I try to register with email "<email>" and an empty "<field>" field
     Then I should see the error "<message>"
     And the database should contain 0 customers with email "<email>"
 
     Examples:
-      | field      | email               | message                                         |
-      | First Name | nofirst@example.com | First Name must be between 1 and 32 characters! |
-      | Last Name  | nolast@example.com  | Last Name must be between 1 and 32 characters!  |
+      | field      | email                  | message                                         |
+      | First Name | nofirst@example.com    | First Name must be between 1 and 32 characters! |
+      | Last Name  | nolast@example.com     | Last Name must be between 1 and 32 characters!  |
+      | E-Mail     |                        | E-Mail Address does not appear to be valid!     |
+      | Password   | nopassword@example.com | Password must be between 6 and 40 characters!   |
 
   @TC-REG-05 @negative
   Scenario: Reject an invalid email address
