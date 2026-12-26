@@ -35,3 +35,9 @@ HAVING COUNT(*) > 1;
 SELECT email
 FROM oc_customer
 WHERE email IN ('nofirst@example.com', 'nolast@example.com', '', 'nopassword@example.com');
+
+-- TC-REG-05: Verify that no customer has an email without "@"
+-- Expected: 0 rows
+SELECT email
+FROM oc_customer
+WHERE email NOT LIKE '%@%';
