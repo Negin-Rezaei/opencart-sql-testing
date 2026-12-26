@@ -1,0 +1,56 @@
+# Local practice environment: OpenCart + MariaDB + phpMyAdmin
+# Passwords here are for local practice only. Ports are reachable from this computer only.
+name: sql-qa
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: root_local_only
+      MARIADB_DATABASE: opencart
+      MARIADB_USER: opencart
+      MARIADB_PASSWORD: opencart_local
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  opencart:
+    build: ./docker/opencart
+    environment:
+      DB_HOST: db
+      DB_NAME: opencart
+      DB_USER: opencart
+      DB_PASS: opencart_local
+      SHOP_URL: http://localhost:8080/
+      ADMIN_USER: admin
+      ADMIN_PASS: admin123
+      ADMIN_EMAIL: admin@example.com
+    volumes:
+      - shop_files:/var/www/html
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    environment:
+      PMA_HOST: db
+      PMA_USER: opencart
+      PMA_PASSWORD: opencart_local
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  shop_files:
