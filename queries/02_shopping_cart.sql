@@ -6,3 +6,9 @@
 SELECT ca.customer_id, cu.firstname, ca.product_id, ca.quantity
 FROM oc_cart ca
 JOIN oc_customer cu ON ca.customer_id = cu.customer_id;
+
+-- TC-CART-02: Verify that no cart row has a quantity lower than 1
+-- Expected: 0 rows
+SELECT customer_id, product_id, quantity
+FROM oc_cart
+WHERE quantity < 1;

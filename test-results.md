@@ -65,16 +65,17 @@
 
 ## Shopping Cart
 
-**1 passed, 0 failed, 2 not run**
+**1 passed, 1 failed, 1 not run**
 
 | Test ID | What was tested | Status |
 |---|---|---|
 | [TC-CART-01](#tc-cart-01) | Add a product with a valid quantity | ✅ Pass |
-| TC-CART-02 | Quantity lower than 1 is rejected | ⏸️ Not run |
+| [TC-CART-02](#tc-cart-02) | Quantity lower than 1 is rejected | ❌ Fail |
 | TC-CART-03 | Product line total matches the cart total | ⏸️ Not run |
 
 - Test cases: [shopping_cart.feature](features/shopping_cart.feature)
 - SQL queries: [02_shopping_cart.sql](queries/02_shopping_cart.sql)
+- Bugs: [bug-reports.md](bug-reports.md)
 
 ---
 
@@ -85,3 +86,12 @@
 - **Page:** The success message was shown, and the cart shows 2 items of iPhone.
 - **Database:** 1 cart row for Sara, product 40 (iPhone), quantity 2.
 - **Screenshots:** [Message](screenshots/TC-CART-01/TC-CART-01-ui.png), [Cart](screenshots/TC-CART-01/TC-CART-01-cart.png), [Database](screenshots/TC-CART-01/TC-CART-01-db.png)
+
+### TC-CART-02
+
+**Quantity lower than 1 is rejected** | ❌ Fail | 2026-12-27
+
+- **Page:** Quantity 0 and -5 were not rejected. The success message was shown, but the cart was empty.
+- **Database:** 0 cart rows with a quantity lower than 1.
+- **Bug:** [BUG-001](bug-reports.md#bug-001)
+- **Screenshots:** [Page, 0](screenshots/TC-CART-02/TC-CART-02-ui-0.png), [Page, -5](screenshots/TC-CART-02/TC-CART-02-ui-minus5.png), [Database, 0](screenshots/TC-CART-02/TC-CART-02-db-0.png), [Database, -5](screenshots/TC-CART-02/TC-CART-02-db-minus5.png)
