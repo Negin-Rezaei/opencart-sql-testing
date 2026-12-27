@@ -31,3 +31,18 @@ Feature: Add products to the shopping cart
       | quantity | note                 |
       | 0        | just below the limit |
       | -5       | negative number      |
+
+  @TC-CART-03 @calculation
+  Scenario Outline: The product line total matches the cart total
+    # iPhone has a 20% VAT and a fixed Eco Tax of $2.00.
+    # No other product, coupon or shipping cost is in the cart.
+    When I add "iPhone" to the cart with quantity "<quantity>"
+    And I open the shopping cart page
+    Then the line total of "iPhone" should be equal to the cart "Total"
+    And the database should contain 1 cart row for "iPhone" with quantity <quantity>
+
+    Examples:
+      | quantity |
+      | 1        |
+      | 2        |
+      | 5        |

@@ -60,3 +60,28 @@
 - **Database:** No customer has an email without "@".
 - **Note:** Only the browser check was tested, not the server check.
 - **Screenshots:** [Page](screenshots/TC-REG-05/TC-REG-05-ui.png), [Database](screenshots/TC-REG-05/TC-REG-05-db.png)
+
+---
+
+## Shopping Cart
+
+**1 passed, 0 failed, 2 not run**
+
+| Test ID | What was tested | Status |
+|---|---|---|
+| [TC-CART-01](#tc-cart-01) | Add a product with a valid quantity | ✅ Pass |
+| TC-CART-02 | Quantity lower than 1 is rejected | ⏸️ Not run |
+| TC-CART-03 | Product line total matches the cart total | ⏸️ Not run |
+
+- Test cases: [shopping_cart.feature](features/shopping_cart.feature)
+- SQL queries: [02_shopping_cart.sql](queries/02_shopping_cart.sql)
+
+---
+
+### TC-CART-01
+
+**Add a product with a valid quantity** | ✅ Pass | 2026-12-27
+
+- **Page:** The success message was shown, and the cart shows 2 items of iPhone.
+- **Database:** 1 cart row for Sara, product 40 (iPhone), quantity 2.
+- **Screenshots:** [Message](screenshots/TC-CART-01/TC-CART-01-ui.png), [Cart](screenshots/TC-CART-01/TC-CART-01-cart.png), [Database](screenshots/TC-CART-01/TC-CART-01-db.png)
