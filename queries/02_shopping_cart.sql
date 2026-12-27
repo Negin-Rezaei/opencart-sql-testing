@@ -12,3 +12,11 @@ JOIN oc_customer cu ON ca.customer_id = cu.customer_id;
 SELECT customer_id, product_id, quantity
 FROM oc_cart
 WHERE quantity < 1;
+
+-- TC-CART-03: Calculate the cart subtotal from the saved quantity and base price
+-- Expected: sub_total is equal to the Sub-Total on the cart page (quantity 5 = 505.00)
+SELECT cu.firstname, ca.product_id, ca.quantity, p.price,
+       ROUND(ca.quantity * p.price, 2) AS sub_total
+FROM oc_cart ca
+JOIN oc_customer cu ON ca.customer_id = cu.customer_id
+JOIN oc_product p ON ca.product_id = p.product_id;

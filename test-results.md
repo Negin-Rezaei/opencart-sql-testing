@@ -65,13 +65,13 @@
 
 ## Shopping Cart
 
-**1 passed, 1 failed, 1 not run**
+**1 passed, 2 failed, 0 not run**
 
 | Test ID | What was tested | Status |
 |---|---|---|
 | [TC-CART-01](#tc-cart-01) | Add a product with a valid quantity | ✅ Pass |
 | [TC-CART-02](#tc-cart-02) | Quantity lower than 1 is rejected | ❌ Fail |
-| TC-CART-03 | Product line total matches the cart total | ⏸️ Not run |
+| [TC-CART-03](#tc-cart-03) | Product line total matches the cart total | ❌ Fail |
 
 - Test cases: [shopping_cart.feature](features/shopping_cart.feature)
 - SQL queries: [02_shopping_cart.sql](queries/02_shopping_cart.sql)
@@ -95,3 +95,12 @@
 - **Database:** 0 cart rows with a quantity lower than 1.
 - **Bug:** [BUG-001](bug-reports.md#bug-001)
 - **Screenshots:** [Page, 0](screenshots/TC-CART-02/TC-CART-02-ui-0.png), [Page, -5](screenshots/TC-CART-02/TC-CART-02-ui-minus5.png), [Database, 0](screenshots/TC-CART-02/TC-CART-02-db-0.png), [Database, -5](screenshots/TC-CART-02/TC-CART-02-db-minus5.png)
+
+### TC-CART-03
+
+**Product line total matches the cart total** | ❌ Fail | 2026-12-27
+
+- **Page:** The totals match for quantity 1, but not for quantity 2 and 5.
+- **Database:** Quantity 5 was saved correctly. The subtotal (5 x 101.00 = 505.00) matches the page.
+- **Bug:** [BUG-002](bug-reports.md#bug-002)
+- **Screenshots:** [Quantity 1](screenshots/TC-CART-03/TC-CART-03-qty-1.png), [Quantity 2](screenshots/TC-CART-01/TC-CART-01-cart.png), [Quantity 5](screenshots/TC-CART-03/TC-CART-03-qty-5.png), [Database](screenshots/TC-CART-03/TC-CART-03-db.png)
